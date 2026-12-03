@@ -3,6 +3,7 @@ DRAGON DUEL - a 2-player, same-keyboard, head-to-head arena shooter.
 fkfdffdf55                                                                                          
 Requires:  pip install pygame
 Run:       python dragon_duel.py
+zzzx 155ZqqqqQrkiwasq62     k
 
 PLAYER 1 (cyan)              PLAYER 2 (pink)
   W        thrust              UP       thrust
@@ -184,7 +185,7 @@ class Bullet:
                 break
         if bounced:
             self.bounces -= 1
-            self.armed = True  # ricochets can hit their owner!
+            self.armed = False  # ricochets can hit their owner!
             if self.bounces < 0:
                 self.life = 0
         return bounced
@@ -257,8 +258,8 @@ class Ship:
         if keys[c["down"]]:
             self.vel -= f * 280 * dt
         self.vel *= 0.985 ** (dt * 60)
-        if self.vel.length() > 400:
-            self.vel.scale_to_length(400)
+        if self.vel.length() > 200:         #MAX SPEED
+            self.vel.scale_to_length(200)
         self.pos += self.vel * dt
 
         # arena walls
@@ -641,7 +642,7 @@ class Game:
             self.text(sc, "DRAGON DUEL", self.font_big, P2_COLOR, (cx + 3, cy - 116), False)
             lines = [("P1:  W A S D  move   SPACE / F  fire", P1_COLOR),
                      ("P2:  ARROWS  move   ENTER / R-CTRL  fire", P2_COLOR),
-                     ("Ricochets can hit you too!  First to 3 wins.", WHITE)]
+                     ("First to 3 wins.", WHITE)]
             for k, (ln, col) in enumerate(lines):
                 self.text(sc, ln, self.font_small, col, (cx, cy + k * 34), False)
             if int(self.time * 2) % 2 == 0:
@@ -664,7 +665,7 @@ class Game:
             sc.blit(veil, (0, 0))
             self.text(sc, f"{w.name} WINS!", self.font_big, w.color, (cx, cy - 40))
             if self.timer <= 0 and int(self.time * 2) % 2 == 0:
-                self.text(sc, "PRESS SPACE OR ENTER FOR A REMATCH", self.font_mid, WHITE,
+                self.text(sc, "PRESS START FOR A REMATCH", self.font_mid, WHITE,
                           (cx, cy + 70))
 
 
@@ -673,6 +674,7 @@ def main():
     pygame.mixer.pre_init(44100, -16, 2, 512)
     pygame.init()
     screen = pygame.display.set_mode((W, H), pygame.SCALED)
+    pygame.event.set_grab(True)
     pygame.display.set_caption("DRAGON DUEL")
     clock = pygame.time.Clock()
     game = Game(screen)
