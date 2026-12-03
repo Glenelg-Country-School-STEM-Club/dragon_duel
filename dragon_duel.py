@@ -242,12 +242,15 @@ class Ship:
         if not self.alive:
             return
         c = self.controls
-        if keys[c["left"]]:
-            self.angle -= 80 * dt     #how reactive rotation is  was 230
-        if keys[c["right"]]:
-            self.angle += 80 * dt   #how reactive rotation is  was 230
-        f = self.forward()
         self.thrusting = keys[c["up"]]
+        if keys[c["left"]]:
+            self.angle -= 120 * dt     #how reactive rotation is  was 230
+            self.thrusting=True
+        if keys[c["right"]]:
+            self.angle += 120 * dt   #how reactive rotation is  was 230
+            self.thrusting=True
+        f = self.forward()
+   
         if self.thrusting:
             self.vel += f * 560 * dt
             for _ in range(2):
