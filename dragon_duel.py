@@ -1,20 +1,3 @@
-"""
-DRAGON DUEL - a 2-player, same-keyboard, head-to-head arena shooter.
-fkfdffdf55                                                                                          
-Requires:  pip install pygame
-Run:       python dragon_duel.py
-zzzx 155ZqqqqQrkiwasq62     k
-
-PLAYER 1 (cyan)              PLAYER 2 (pink)
-  W        thrust              UP       thrust
-  S        reverse             DOWN     reverse
-  A / D    rotate              LEFT / RIGHT  rotate
-  SPACE/F  fire                ENTER / RIGHT CTRL / NUM 0  fire
-                                                                                                                     
-Bullets bounce off walls (twice) - and after a bounce they can hit YOU too!rf
-Grab power-ups:  R = rapid fire,  3 = triple shot,  S = shield,  + = heal
-First to 3 round wins takes the match.   F11 = fullscreen,  ESC = quit
-"""
 import math
 import random
 import sys
